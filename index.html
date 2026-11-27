@@ -134,7 +134,7 @@ const AY=["سبحان الله","الحمد لله","الله أكبر","لا إ
 let TS=LS('tsb',null)||{i:0,c:{},g:33,tot:0};
 function tSave(){SV('tsb',TS)}
 function tDraw(){$('tchips').innerHTML=AY.map((a,i)=>`<button class="${i==TS.i?'on':''}" onclick="TS.i=${i};tSave();tDraw()">${a}</button>`).join('');const c=TS.c[TS.i]||0;$('tc').textContent=AR(c);$('tgoal').textContent=(TS.g?'الهدف: '+AR(TS.g):'بدون هدف')+' · المجموع: '+AR(TS.tot||0);
-$('tded').innerHTML='اللهم اجعل ثواب ما سبّحنا به وذكرناك هدية لروح والدي<br><b style="color:var(--g2)">سعد برهام سعد عبد العال</b><br>اللهم اغفر له وارحمه وارفع درجته في المهديين'}
+$('tded').textContent='هدية لروح سعد برهام'}
 function tap(){TS.c[TS.i]=(TS.c[TS.i]||0)+1;TS.tot=(TS.tot||0)+1;tSave();if(navigator.vibrate)navigator.vibrate(TS.g&&TS.c[TS.i]%TS.g==0?[80,60,80]:15);tDraw()}
 function tReset(){if(confirm('تصفير عدّاد هذا الذكر؟')){TS.c[TS.i]=0;tSave();tDraw()}}
 function tGoal(){const o=[33,99,100,1000,0];TS.g=o[(o.indexOf(TS.g)+1)%o.length];tSave();tDraw()}
