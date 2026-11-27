@@ -1,5 +1,5 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>باقيات</title><meta name="theme-color" content="#0b2e27"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="باقيات">
+<title>باقيات</title><meta name="theme-color" content="#0b2e27"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="apple-touch-icon-v2.png"><meta name="apple-mobile-web-app-title" content="باقيات">
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 :root{--g:#0b2e27;--g2:#17604f;--gold:#e8c766;--bg:#f7f2e6;--card:#fffdf8}
@@ -80,7 +80,7 @@ function row(s){return `<div class="item ${s[0]==cur?'cur':''}" onclick="openR($
 function tf(n){favS=favS.includes(n)?favS.filter(x=>x!=n):[...favS,n];SV('favS',favS);draw();favs()}
 $('q').oninput=draw;
 function showBar(){$('bar').classList.remove('hide','min');$('bm').textContent='▾';document.body.classList.add('hasbar')}function barMin(){const b=$('bar');b.classList.toggle('min');$('bm').textContent=b.classList.contains('min')?'▴':'▾'}function barX(){au.pause();$('bar').classList.add('hide');document.body.classList.remove('hasbar')}let mode2='q';function play(n,t){showBar();mode='q';cur=n;const r=RECITERS[st.rec];src(surl(n)).then(u=>{au.src=u;au.playbackRate=rate;if(t)au.addEventListener('loadedmetadata',()=>au.currentTime=t,{once:true});au.play().catch(()=>{})});$('now').textContent='سورة '+SURAHS[n-1][1]+' · '+r.n;draw();
-if('mediaSession'in navigator)navigator.mediaSession.metadata=new MediaMetadata({title:'سورة '+SURAHS[n-1][1],artist:r.n+' · باقيات',album:'سعد برهام سعد عبد العال',artwork:[{src:'icon-512.png',sizes:'512x512',type:'image/png'}]})}
+if('mediaSession'in navigator)navigator.mediaSession.metadata=new MediaMetadata({title:'سورة '+SURAHS[n-1][1],artist:r.n+' · باقيات',album:'سعد برهام سعد عبد العال',artwork:[{src:'icon-512-v2.png',sizes:'512x512',type:'image/png'}]})}
 function step(d){if(mode=='q'&&cur&&cur+d>0&&cur+d<115)play(cur+d)}au.onended=()=>{if(mode=='q')step(1)};
 setInterval(()=>{if(mode=='q'&&cur&&!au.paused){SV('last',{n:cur,rec:st.rec,t:au.currentTime})}},4000);
 let rate=1;function spd(){rate=rate>=2?.75:rate+.25;au.playbackRate=rate;$('sp').textContent=rate+'×'}
