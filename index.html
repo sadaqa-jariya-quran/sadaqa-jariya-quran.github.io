@@ -96,6 +96,6 @@ const AU=u=>'https://www.hisnmuslim.com/audio/ar/'+u;function adhBtn(){document.
 function playA(u,t){mode='a';src(AU(u)).then(x=>{au.src=x;au.play().catch(()=>{})});$('now').textContent=t}
 function tab(n){scrollTo(0,0);for(let i=1;i<=5;i++){$('v'+i).hidden=i!=n;$('n'+i).className=i==n?'on':''}if(n==4)favs();if(n==3&&!$('adh').innerHTML)adh(27)}
 function share(){const t='صدقة جارية على روح سعد برهام سعد عبد العال: القرآن الكريم والأحاديث والأذكار';navigator.share?navigator.share({title:'صدقة جارية',text:t,url:location.href}):alert(t)}
-draw();rsm();hl();if('serviceWorker'in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>setTimeout(()=>{navigator.serviceWorker.register('sw.js');loadQ().catch(()=>{})},2500));
+draw();rsm();hl();if('serviceWorker'in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(r=>{r.active&&r.active.postMessage('prefetch')}).catch(()=>{});setTimeout(()=>loadQ().catch(()=>{}),1500)});
 if(location.hash=='#r')openR(18);if(location.hash=='#t2')tab(2);if(location.hash=='#t3')tab(3);if(location.hash=='#t4'){favS=[18,36];tab(4)}if(location.hash=='#t5')tab(5);
 </script></body></html>
