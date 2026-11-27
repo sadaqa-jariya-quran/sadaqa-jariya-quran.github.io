@@ -1,4 +1,4 @@
-const C='sj-v3',F=['./','index.html','data.js','adhkar.js','quran.js','manifest.json','icon-192.png','icon-512.png'];
+const C='sj-v5',F=['./','index.html','names.js','data.js','adhkar.js','quran.js','manifest.json','icon-192.png','icon-512.png'];
 const HAD=['ara-bukhari','ara-muslim'].map(x=>'https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/'+x+'.min.json');
 const okHost=h=>h==self.location.hostname||h=='cdn.jsdelivr.net'||h=='fonts.googleapis.com'||h=='fonts.gstatic.com';
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>Promise.all(F.map(u=>c.add(new Request(u,{cache:'reload'}))))))});
