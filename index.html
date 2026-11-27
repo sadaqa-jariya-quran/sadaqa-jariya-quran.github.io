@@ -1,5 +1,5 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>صدقة جارية</title><meta name="theme-color" content="#0b2e27"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png">
+<title>باقيات</title><meta name="theme-color" content="#0b2e27"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="باقيات">
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 :root{--g:#0b2e27;--g2:#17604f;--gold:#e8c766;--bg:#f7f2e6;--card:#fffdf8}
@@ -43,7 +43,7 @@ input,select{width:100%;padding:12px 14px;border-radius:16px;border:1px solid #d
 .wd b,.card>b{display:block;margin-bottom:8px}.wbar{height:16px;border-radius:10px;background:#e9dfc2;overflow:hidden}.wbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--g2),var(--gold));transition:.3s}#wtxt{text-align:center;margin:10px 0;font-size:18px;color:var(--g2);font-weight:700}.wbtn{display:flex;gap:8px}.wbtn .btn{flex:1}.wrow{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}.wrow select{width:110px;margin:0}.wdays{display:flex;gap:6px;align-items:flex-end;height:90px;margin:8px 0}.wdays div{flex:1;text-align:center;font-size:11px;color:#7c8a84}.wdays i{display:block;background:var(--g2);border-radius:6px 6px 0 0;min-height:3px;margin-bottom:3px}.wdays i.ok{background:var(--gold)}#wnote .wn{background:#fff7de;border:1px solid var(--gold);border-radius:18px;padding:12px 14px;margin-bottom:12px;color:#5a4608;text-align:center;cursor:pointer}
 .nm{display:flex;gap:12px;align-items:center;background:var(--card);border-radius:18px;padding:12px 14px;margin-bottom:8px;box-shadow:0 1px 4px #0001}.nm .no{flex:none;width:34px;height:34px;border-radius:50%;background:var(--g);color:var(--gold);display:flex;align-items:center;justify-content:center;font-size:14px}.nm b{display:block;font-family:Amiri,serif;font-size:22px;color:var(--g2)}.nm small{color:#4b5a54;font-size:13px;line-height:1.7}
 </style></head><body>
-<header><div class="moon">☪</div><h1>صدقة جارية</h1><div class="for">على روح</div><div class="name">سعد برهام سعد عبد العال</div><div class="rah">رحمه الله وأسكنه فسيح جناته</div></header>
+<header><div class="moon">☪</div><h1>باقيات</h1><div class="for">على روح</div><div class="name">سعد برهام سعد عبد العال</div><div class="rah">رحمه الله وأسكنه فسيح جناته</div></header>
 
 <section id="v1" class="wrap"><div id="wnote"></div><div id="resume"></div><select id="rec"></select><input id="q" placeholder="🔍 ابحث عن سورة بالاسم أو الرقم"><div id="list"></div></section>
 <section id="v2" class="wrap" hidden><div class="chips" id="chips"></div><input id="hq" placeholder="🔍 ابحث في الأحاديث أو اكتب رقم الحديث"><div id="hl"></div><div class="pg" id="pg"></div></section>
@@ -80,7 +80,7 @@ function row(s){return `<div class="item ${s[0]==cur?'cur':''}" onclick="openR($
 function tf(n){favS=favS.includes(n)?favS.filter(x=>x!=n):[...favS,n];SV('favS',favS);draw();favs()}
 $('q').oninput=draw;
 function showBar(){$('bar').classList.remove('hide','min');$('bm').textContent='▾';document.body.classList.add('hasbar')}function barMin(){const b=$('bar');b.classList.toggle('min');$('bm').textContent=b.classList.contains('min')?'▴':'▾'}function barX(){au.pause();$('bar').classList.add('hide');document.body.classList.remove('hasbar')}let mode2='q';function play(n,t){showBar();mode='q';cur=n;const r=RECITERS[st.rec];src(surl(n)).then(u=>{au.src=u;au.playbackRate=rate;if(t)au.addEventListener('loadedmetadata',()=>au.currentTime=t,{once:true});au.play().catch(()=>{})});$('now').textContent='سورة '+SURAHS[n-1][1]+' · '+r.n;draw();
-if('mediaSession'in navigator)navigator.mediaSession.metadata=new MediaMetadata({title:'سورة '+SURAHS[n-1][1],artist:r.n+' · صدقة جارية',album:'سعد برهام سعد عبد العال',artwork:[{src:'icon-512.png',sizes:'512x512',type:'image/png'}]})}
+if('mediaSession'in navigator)navigator.mediaSession.metadata=new MediaMetadata({title:'سورة '+SURAHS[n-1][1],artist:r.n+' · باقيات',album:'سعد برهام سعد عبد العال',artwork:[{src:'icon-512.png',sizes:'512x512',type:'image/png'}]})}
 function step(d){if(mode=='q'&&cur&&cur+d>0&&cur+d<115)play(cur+d)}au.onended=()=>{if(mode=='q')step(1)};
 setInterval(()=>{if(mode=='q'&&cur&&!au.paused){SV('last',{n:cur,rec:st.rec,t:au.currentTime})}},4000);
 let rate=1;function spd(){rate=rate>=2?.75:rate+.25;au.playbackRate=rate;$('sp').textContent=rate+'×'}
@@ -158,7 +158,7 @@ function qDraw(){const b=qBear(),c=CITIES[cityI],r=Math.acos(Math.sin(c[1]*dr)*M
 function qOri(e){let h=null;if(e.webkitCompassHeading!=null)h=e.webkitCompassHeading;else if(e.absolute&&e.alpha!=null)h=360-e.alpha;if(h!=null){qHead=h;qDraw();$('qnote').textContent='البوصلة تعمل: عندما يتجه السهم لأعلى فأنت في اتجاه القبلة.'}}
 async function qCompass(){try{if(window.DeviceOrientationEvent&&DeviceOrientationEvent.requestPermission){const r=await DeviceOrientationEvent.requestPermission();if(r!='granted')throw 0}if(!qLis){addEventListener('deviceorientationabsolute',qOri,true);addEventListener('deviceorientation',qOri,true);qLis=true}$('qnote').textContent='حرّكي الجهاز على شكل ٨ لمعايرة البوصلة...'}catch(e){$('qnote').textContent='لم يتم السماح بالبوصلة. استخدمي السهم بالنسبة للشمال.'}}
 function tab(n){scrollTo(0,0);if(n==6)prayInit();if(n==7)moreInit();for(let i=1;i<=7;i++){$('v'+i).hidden=i!=n;$('n'+i).className=i==n?'on':''}if(n==4)favs();if(n==3&&!$('adh').innerHTML)adh(27)}
-function share(){const t='صدقة جارية على روح سعد برهام سعد عبد العال: القرآن الكريم والأحاديث والأذكار';navigator.share?navigator.share({title:'صدقة جارية',text:t,url:location.href}):alert(t)}
+function share(){const t='صدقة جارية على روح سعد برهام سعد عبد العال: القرآن الكريم والأحاديث والأذكار';navigator.share?navigator.share({title:'باقيات',text:t,url:location.href}):alert(t)}
 draw();rsm();hl();wBanner();if('serviceWorker'in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(r=>{r.active&&r.active.postMessage('prefetch')}).catch(()=>{});setTimeout(()=>loadQ().catch(()=>{}),1500)});
 if(location.hash=='#r')openR(18);if(location.hash=='#t2')tab(2);if(location.hash=='#t3')tab(3);if(location.hash=='#t4'){favS=[18,36];tab(4)}if(location.hash=='#t5')tab(5);if(location.hash=='#t6')tab(6);if(location.hash=='#t7')tab(7);if(location.hash=='#t7b'){tab(7);more(2)}if(location.hash=='#t7c'){tab(7);more(3)}
 </script></body></html>
