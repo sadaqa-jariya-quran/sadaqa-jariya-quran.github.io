@@ -1,4 +1,4 @@
-const C='sj-v9',F=['./','index.html','names.js','data.js','adhkar.js','quran.js','manifest.json','icon-192-v2.png','icon-512-v2.png','icon-maskable-512-v2.png','apple-touch-icon-v2.png'];
+const C='sj-v10',F=['./','index.html','names.js','data.js','adhkar.js','quran.js','tafsir.js','manifest.json','icon-192-v2.png','icon-512-v2.png','icon-maskable-512-v2.png','apple-touch-icon-v2.png'];
 const HAD=['ara-bukhari','ara-muslim'].map(x=>'https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/'+x+'.min.json');
 const okHost=h=>h==self.location.hostname||h=='cdn.jsdelivr.net'||h=='fonts.googleapis.com'||h=='fonts.gstatic.com';
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>Promise.all(F.map(u=>c.add(new Request(u,{cache:'reload'}))))))});
