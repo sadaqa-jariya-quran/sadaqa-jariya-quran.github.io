@@ -1,0 +1,101 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>صدقة جارية</title><meta name="theme-color" content="#0b2e27"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+:root{--g:#0b2e27;--g2:#17604f;--gold:#e8c766;--bg:#f7f2e6;--card:#fffdf8}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+body{font-family:Cairo,"Noto Naskh Arabic",Tahoma,sans-serif;background:var(--bg);color:#1d2b27;padding-bottom:calc(150px + env(safe-area-inset-bottom))}
+header{background:radial-gradient(circle at 80% 0,#1f7a64,transparent 55%),linear-gradient(160deg,#0b2e27,#14513f);color:var(--gold);text-align:center;padding:20px 16px 20px;border-radius:0 0 30px 30px;position:relative;overflow:hidden}
+header:before{content:"";position:absolute;inset:0;background:repeating-conic-gradient(from 0deg at 50% 120%,#ffffff08 0 6deg,transparent 6deg 12deg)}
+header>*{position:relative}header .moon{font-size:30px}header h1{font-size:22px;font-weight:700}
+header .for{font-size:13px;color:#d6e8e1;margin-top:4px}header .name{font-family:Amiri,serif;font-size:25px;margin:2px 0}
+header .rah{font-size:13px;color:#d6e8e1}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fffdf8;display:flex;border-top:1px solid #e3d9bd;z-index:20;padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;border:0;background:none;padding:8px 0 6px;font:inherit;font-size:12px;color:#7c8a84}nav button i{display:block;font-style:normal;font-size:21px}
+nav button.on{color:var(--g2);font-weight:700}nav button.on i{transform:scale(1.15)}
+.wrap{padding:14px}h2{font-size:17px;color:var(--g);margin:6px 2px 10px}
+input,select{width:100%;padding:12px 14px;border-radius:16px;border:1px solid #d8cca8;background:#fff;font:inherit;font-size:15px;margin-bottom:10px}
+.resume{background:linear-gradient(135deg,var(--g),var(--g2));color:var(--gold);border-radius:20px;padding:14px 16px;margin-bottom:12px;display:flex;align-items:center;gap:12px;cursor:pointer;box-shadow:0 6px 16px #0b2e2733}
+.resume small{color:#cfe3dc;display:block}.resume b{font-size:17px}.play{width:44px;height:44px;border-radius:50%;background:var(--gold);color:var(--g);display:flex;align-items:center;justify-content:center;font-size:18px;flex:none}
+.item{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:18px;padding:10px 12px;margin-bottom:8px;box-shadow:0 1px 4px #0001;cursor:pointer}
+.item.cur{outline:2px solid var(--gold)}
+.num{min-width:40px;height:40px;background:var(--g);color:var(--gold);display:flex;align-items:center;justify-content:center;font-size:14px;transform:rotate(45deg);border-radius:10px}.num span{transform:rotate(-45deg)}
+.item .m{flex:1}.item b{font-family:Amiri,serif;font-size:21px;display:block;line-height:1.3}.item small{color:#6b7a74;font-size:12px}
+.fav{border:0;background:none;font-size:22px;color:#c4b88f;padding:6px}.fav.on{color:#d1383d}.fav.on2{color:#17804f;font-weight:700}
+.card{background:var(--card);border-radius:18px;padding:16px;margin-bottom:10px;box-shadow:0 1px 4px #0001}
+.hd{font-family:Amiri,serif;font-size:21px;line-height:2.1;border-right:5px solid var(--gold)}.hd small{display:block;font:12px Cairo;color:#8a6d0e}
+.act{display:flex;gap:6px;justify-content:flex-start;margin-top:4px}.act button{border:0;background:#f1e9d0;border-radius:10px;padding:5px 10px;font:inherit;font-size:13px;color:var(--g)}
+.chips{display:flex;gap:8px;overflow-x:auto;margin-bottom:10px;padding-bottom:4px}.chips button{white-space:nowrap;border:0;border-radius:20px;padding:8px 14px;background:#e9dfc2;font:inherit;font-size:14px;color:var(--g)}.chips button.on{background:var(--g);color:var(--gold)}
+.pg{display:flex;gap:8px;justify-content:center;margin:10px}.pg button,.btn{border:0;border-radius:14px;padding:10px 16px;background:var(--g);color:var(--gold);font:inherit}
+.dua{background:#fff7de;border-radius:20px;padding:18px;line-height:2.1;text-align:center;color:#5a4608;margin-bottom:12px;font-family:Amiri,serif;font-size:20px}
+.rep{display:inline-block;background:var(--g);color:var(--gold);border-radius:12px;padding:2px 10px;font:13px Cairo;margin-top:6px}
+#reader{position:fixed;inset:0;background:var(--bg);z-index:30;overflow:auto;transform:translateY(100%);transition:.3s;padding-bottom:170px}#reader.open{transform:none}
+#reader .top{position:sticky;top:0;background:var(--g);color:var(--gold);padding:12px 14px;display:flex;align-items:center;gap:10px;z-index:2}
+#reader .top b{flex:1;font-family:Amiri,serif;font-size:22px}.top button{border:0;background:#ffffff22;color:var(--gold);border-radius:10px;padding:6px 12px;font:inherit}
+#ay{padding:18px 18px;font-family:Amiri,serif;line-height:2.4;text-align:justify;color:#142521}
+.bis{text-align:center;font-size:26px;color:var(--g2);margin-bottom:10px}.end{color:var(--g2);font-size:.75em;margin:0 4px}
+#bar{position:fixed;bottom:calc(56px + env(safe-area-inset-bottom));left:8px;right:8px;background:linear-gradient(135deg,#0b2e27,#14513f);color:#fff;padding:10px 14px;border-radius:22px;z-index:40;box-shadow:0 8px 24px #0006}
+#bar .t{color:var(--gold);font-size:14px;text-align:center;margin-bottom:4px}#bar audio{width:100%;height:36px}
+.row{display:flex;gap:6px;margin-top:6px}.row button{flex:1;padding:7px 0;border:0;border-radius:12px;background:#ffffff1c;color:var(--gold);font:inherit;font-size:13px}
+</style></head><body>
+<header><div class="moon">☪</div><h1>صدقة جارية</h1><div class="for">على روح والدي</div><div class="name">سعد برهام سعد عبد العال</div><div class="rah">رحمه الله وأسكنه فسيح جناته</div></header>
+
+<section id="v1" class="wrap"><div id="resume"></div><select id="rec"></select><input id="q" placeholder="🔍 ابحث عن سورة بالاسم أو الرقم"><div id="list"></div></section>
+<section id="v2" class="wrap" hidden><div class="chips" id="chips"></div><input id="hq" placeholder="🔍 ابحث في الأحاديث أو اكتب رقم الحديث"><div id="hl"></div><div class="pg" id="pg"></div></section>
+<section id="v3" class="wrap" hidden><div class="chips"><button id="a27" class="on" onclick="adh(27)">☀️ أذكار الصباح والمساء</button><button id="a28" onclick="adh(28)">🌙 أذكار النوم</button></div><div id="adh"></div></section>
+<section id="v4" class="wrap" hidden><h2>سور محفوظة</h2><div id="fs"></div><h2>أحاديث محفوظة</h2><div id="fh"></div></section>
+<section id="v5" class="wrap" hidden>
+<div class="dua"><b>اللهم اغفر لسعد برهام سعد عبد العال وارحمه</b><br>وعافه واعف عنه، وأكرم نزله ووسع مدخله، واغسله بالماء والثلج والبرد، ونقه من الخطايا كما ينقى الثوب الأبيض من الدنس.</div>
+<div class="dua">«إذا مات الإنسان انقطع عنه عمله إلا من ثلاث: صدقة جارية، أو علم ينتفع به، أو ولد صالح يدعو له» رواه مسلم</div>
+<div class="dua" style="font-size:18px">كل من استمع أو قرأ أو شارك هذا التطبيق، فله أجر بإذن الله، ولصاحب الصدقة مثل أجره. شاركه مع من تحب.</div>
+<button class="btn" style="width:100%" onclick="share()">مشاركة التطبيق</button></section>
+
+<div id="reader"><div class="top"><button onclick="closeR()">رجوع</button><b id="rt"></b><button id="rdl" onclick="dl(surl(cur),this)">⬇</button><button onclick="fz(-2)">أ-</button><button onclick="fz(2)">أ+</button></div><div id="ay"></div></div>
+<div id="bar"><div class="t" id="now">اختر سورة للاستماع</div><audio id="au" controls preload="none"></audio>
+<div class="row"><button onclick="step(-1)">⏮ السابقة</button><button onclick="spd()" id="sp">1×</button><button onclick="sleepT()" id="sl">🌙 مؤقت</button><button onclick="step(1)">التالية ⏭</button></div></div>
+<nav><button id="n1" class="on" onclick="tab(1)"><i>📖</i>القرآن</button><button id="n2" onclick="tab(2)"><i>📜</i>الأحاديث</button><button id="n3" onclick="tab(3)"><i>🤲</i>الأذكار</button><button id="n4" onclick="tab(4)"><i>❤</i>المفضلة</button><button id="n5" onclick="tab(5)"><i>🕊</i>دعاء</button></nav>
+<script src="data.js"></script><script src="adhkar.js"></script><script>
+const $=id=>document.getElementById(id),au=$('au'),LS=(k,d)=>{try{return JSON.parse(localStorage[k])}catch(e){return d}},SV=(k,v)=>localStorage[k]=JSON.stringify(v);
+let OFF=LS('off',[]);const surl=(n,r=st.rec)=>RECITERS[r].s+String(n).padStart(3,'0')+'.mp3';
+async function src(u){try{const c=await caches.open('sj-audio'),m=await c.match(u);if(m)return URL.createObjectURL(await m.blob())}catch(e){}return u}
+async function dl(u,btn){if(OFF.includes(u)){const c=await caches.open('sj-audio');await c.delete(u);OFF=OFF.filter(x=>x!=u);SV('off',OFF);if(btn)btn.textContent='⬇';draw();return}
+if(btn)btn.textContent='…';try{const r=await fetch(u);if(!r.ok)throw 0;const c=await caches.open('sj-audio');await c.put(u,r);OFF.push(u);SV('off',OFF);if(btn)btn.textContent='✓';draw();adhBtn()}catch(e){if(btn)btn.textContent='⚠';setTimeout(()=>btn&&(btn.textContent='⬇'),2000)}}
+let cur=0,favS=LS('favS',[]),favH=LS('favH',[]),st=LS('st',{rec:2,fs:24}),mode='q';
+const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+RECITERS.forEach((r,i)=>$('rec').add(new Option('🎙 '+r.n,i)));$('rec').value=st.rec;
+$('rec').onchange=()=>{st.rec=+$('rec').value;SV('st',st);if(cur&&mode=='q'){const t=au.currentTime;play(cur,t)}};
+function rsm(){const l=LS('last');$('resume').innerHTML=l?`<div class="resume" onclick="$('rec').value=${l.rec};st.rec=${l.rec};play(${l.n},${l.t||0})"><div class="play">▶</div><div><small>أكمل من حيث توقفت</small><b>سورة ${SURAHS[l.n-1][1]}</b><small>${RECITERS[l.rec].n}</small></div></div>`:''}
+function draw(){const q=$('q').value.trim();$('list').innerHTML=SURAHS.filter(s=>!q||s[1].includes(q)||String(s[0])==q).map(s=>row(s)).join('')}
+function row(s){return `<div class="item ${s[0]==cur?'cur':''}" onclick="openR(${s[0]})"><div class="num"><span>${AR(s[0])}</span></div><div class="m"><b>سورة ${s[1]}</b><small>${AR(s[2])} آية · ${s[3]=='Meccan'?'مكية':'مدنية'}</small></div><button class="fav ${OFF.includes(surl(s[0]))?'on2':''}" style="font-size:18px" onclick="event.stopPropagation();dl(surl(${s[0]}),this)">${OFF.includes(surl(s[0]))?'✓':'⬇'}</button><button class="fav ${favS.includes(s[0])?'on':''}" onclick="event.stopPropagation();tf(${s[0]})">${favS.includes(s[0])?'♥':'♡'}</button><div class="play" style="width:38px;height:38px" onclick="event.stopPropagation();play(${s[0]})">▶</div></div>`}
+function tf(n){favS=favS.includes(n)?favS.filter(x=>x!=n):[...favS,n];SV('favS',favS);draw();favs()}
+$('q').oninput=draw;
+let mode2='q';function play(n,t){mode='q';cur=n;const r=RECITERS[st.rec];src(surl(n)).then(u=>{au.src=u;au.playbackRate=rate;if(t)au.addEventListener('loadedmetadata',()=>au.currentTime=t,{once:true});au.play().catch(()=>{})});$('now').textContent='سورة '+SURAHS[n-1][1]+' · '+r.n;draw();
+if('mediaSession'in navigator)navigator.mediaSession.metadata=new MediaMetadata({title:'سورة '+SURAHS[n-1][1],artist:r.n+' · صدقة جارية',album:'سعد برهام سعد عبد العال',artwork:[{src:'icon-512.png',sizes:'512x512',type:'image/png'}]})}
+function step(d){if(mode=='q'&&cur&&cur+d>0&&cur+d<115)play(cur+d)}au.onended=()=>{if(mode=='q')step(1)};
+setInterval(()=>{if(mode=='q'&&cur&&!au.paused){SV('last',{n:cur,rec:st.rec,t:au.currentTime})}},4000);
+let rate=1;function spd(){rate=rate>=2?.75:rate+.25;au.playbackRate=rate;$('sp').textContent=rate+'×'}
+let tm;function sleepT(){clearTimeout(tm);if($('sl').dataset.on){$('sl').dataset.on='';$('sl').textContent='🌙 مؤقت';return}$('sl').dataset.on=1;$('sl').textContent='🌙 ٣٠ د';tm=setTimeout(()=>{au.pause();$('sl').dataset.on='';$('sl').textContent='🌙 مؤقت'},30*60000)}
+var _q;function loadQ(){if(typeof QURAN!="undefined")return Promise.resolve();return _q||(_q=new Promise((ok,no)=>{const e=document.createElement("script");e.src="quran.js";e.onload=ok;e.onerror=()=>{_q=null;no()};document.head.appendChild(e)}))}
+function openR(n){$("rt").textContent="سورة "+SURAHS[n-1][1];loadQ().then(()=>openR0(n)).catch(()=>{$("rt").textContent="تعذر التحميل، تأكد من الاتصال"})}
+function openR0(n){$('rt').textContent='سورة '+SURAHS[n-1][1];$('ay').style.fontSize=st.fs+'px';
+$('ay').innerHTML=(n!=1&&n!=9?'<div class="bis">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>':'')+QURAN[n-1].map((a,i)=>a+`<span class="end">﴿${AR(i+1)}﴾</span>`).join(' ');$('reader').classList.add('open');$('rdl').textContent=OFF.includes(surl(n))?'✓':'⬇';$('reader').scrollTop=0;if(cur!=n)play(n)}
+function closeR(){$('reader').classList.remove('open')}function fz(d){st.fs=Math.max(18,Math.min(44,st.fs+d));SV('st',st);$('ay').style.fontSize=st.fs+'px'}
+// hadith
+const COL={n:{name:'الأربعون النووية'},b:{name:'صحيح البخاري',u:'ara-bukhari'},m:{name:'صحيح مسلم',u:'ara-muslim'}};let col='n',HD={n:HADITH.map(h=>({n:h.n,t:h.t}))},hp=0;
+$('chips').innerHTML=Object.keys(COL).map(k=>`<button id="c${k}" class="${k=='n'?'on':''}" onclick="setCol('${k}')">${COL[k].name}</button>`).join('');
+async function setCol(k){col=k;hp=0;Object.keys(COL).forEach(x=>$('c'+x).className=x==k?'on':'');if(!HD[k]){$('hl').innerHTML='<div class="card">جاري التحميل...</div>';try{const r=await fetch('https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/'+COL[k].u+'.min.json');HD[k]=(await r.json()).hadiths.map(h=>({n:h.hadithnumber,t:h.text.trim()}))}catch(e){$('hl').innerHTML='<div class="card">تعذر التحميل، تأكد من الاتصال</div>';return}}hl()}
+function hl(){const q=$('hq').value.trim();let a=HD[col];if(q)a=a.filter(h=>String(h.n)==q||h.t.includes(q));$('hl').innerHTML=a.slice(hp*20,hp*20+20).map(h=>hc(col,h)).join('')||'<div class="card">لا نتائج</div>';const pn=Math.ceil(a.length/20);$('pg').innerHTML=pn>1?`<button onclick="hp=Math.max(0,hp-1);hl();scrollTo(0,0)">السابق</button><span style="align-self:center">${AR(hp+1)} / ${AR(pn)}</span><button onclick="hp=Math.min(${pn-1},hp+1);hl();scrollTo(0,0)">التالي</button>`:''}
+function hc(c,h){const id=c+h.n,f=favH.some(x=>x.id==id);return `<div class="card hd"><small>${COL[c].name} · حديث ${AR(h.n)}</small>${h.t}<div class="act"><button onclick="th('${c}',${h.n})">${f?'♥ محفوظ':'♡ حفظ'}</button><button onclick="navigator.clipboard&&navigator.clipboard.writeText(HD['${c}'].find(x=>x.n==${h.n}).t)">نسخ</button></div></div>`}
+$('hq').oninput=()=>{hp=0;hl()};
+function th(c,n){const id=c+n;favH=favH.some(x=>x.id==id)?favH.filter(x=>x.id!=id):[...favH,{id,c,n}];SV('favH',favH);hl();favs()}
+function favs(){$('fs').innerHTML=favS.map(n=>row(SURAHS[n-1])).join('')||'<div class="card">اضغط ♡ على أي سورة لتجدها هنا</div>';$('fh').innerHTML=favH.map(f=>{const h=HD[f.c]&&HD[f.c].find(x=>x.n==f.n);return h?hc(f.c,h):''}).join('')||'<div class="card">لا أحاديث محفوظة بعد</div>'}
+// adhkar
+function adh(i){[27,28].forEach(x=>$('a'+x).className=x==i?'on':'');const A=ADHKAR[i];const u=i==27?'ar_7esn_AlMoslem_by_Doors_028.mp3':'ar_7esn_AlMoslem_by_Doors_029.mp3';
+$('adh').innerHTML=`<div class="resume" onclick="playA('${u}','${A.title}')"><div class="play">▶</div><div><small>استمع للأذكار كاملة</small><b>${A.title}</b></div></div><button class="btn adl" data-u="${AU(u)}" style="width:100%;margin-bottom:10px" onclick="dl(this.dataset.u,null).then(adhBtn)"></button><div class="dua" style="font-size:16px;padding:10px">اللهم اجعل ثواب هذه الأذكار في ميزان حسنات سعد برهام سعد عبد العال</div>`+A.items.map(x=>`<div class="card hd">${x.t}${x.r>1?`<br><span class="rep">تُكرر ${AR(x.r)} مرات</span>`:''}</div>`).join('')+'<div class="card" style="font-size:12px;color:#7c8a84">المصدر: حصن المسلم (hisnmuslim.com)</div>';adhBtn()}
+const AU=u=>'https://www.hisnmuslim.com/audio/ar/'+u;function adhBtn(){document.querySelectorAll('.adl').forEach(b=>b.textContent=OFF.includes(AU(b.dataset.u))?'✓ محفوظ للاستماع بدون إنترنت':'⬇ تنزيل للاستماع بدون إنترنت')}
+function playA(u,t){mode='a';src(AU(u)).then(x=>{au.src=x;au.play().catch(()=>{})});$('now').textContent=t}
+function tab(n){scrollTo(0,0);for(let i=1;i<=5;i++){$('v'+i).hidden=i!=n;$('n'+i).className=i==n?'on':''}if(n==4)favs();if(n==3&&!$('adh').innerHTML)adh(27)}
+function share(){const t='صدقة جارية على روح سعد برهام سعد عبد العال: القرآن الكريم والأحاديث والأذكار';navigator.share?navigator.share({title:'صدقة جارية',text:t,url:location.href}):alert(t)}
+draw();rsm();hl();if('serviceWorker'in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>setTimeout(()=>{navigator.serviceWorker.register('sw.js');loadQ().catch(()=>{})},2500));
+if(location.hash=='#r')openR(18);if(location.hash=='#t2')tab(2);if(location.hash=='#t3')tab(3);if(location.hash=='#t4'){favS=[18,36];tab(4)}if(location.hash=='#t5')tab(5);
+</script></body></html>
