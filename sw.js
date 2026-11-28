@@ -1,4 +1,4 @@
-const C='sj-v12',F=['./','index.html','names.js','data.js','adhkar.js','duas.js','quran.js','tafsir.js','manifest.json','icon-192-v2.png','icon-512-v2.png','icon-maskable-512-v2.png','apple-touch-icon-v2.png'];
+const C='sj-v13',F=['./','index.html','names.js','data.js','adhkar.js','duas.js','quran.js','tafsir.js','manifest.json','icon-192-v2.png','icon-512-v2.png','icon-maskable-512-v2.png','apple-touch-icon-v2.png'];
 const okHost=h=>h==self.location.hostname||h=='fonts.googleapis.com'||h=='fonts.gstatic.com';
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>Promise.all(F.map(u=>c.add(new Request(u,{cache:'reload'}))))))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('sj-v')&&x!=C).map(x=>caches.delete(x)))).then(()=>clients.claim())));
